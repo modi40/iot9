@@ -1,0 +1,63 @@
+# Raspberry Pi Python Programs Set 1 (Slip 9 & Slip 20)
+# Python 3
+
+# --- Program (a): Read your name and print Hello message with name ---
+def prog_a():
+    name = input("Enter your name: ")
+    print("Hello,", name)
+
+
+# --- Program (b): Read two numbers and print sum, difference, product, division ---
+def prog_b():
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Sum:", a + b)
+    print("Difference:", a - b)
+    print("Product:", a * b)
+    if b != 0:
+        print("Division:", a / b)
+    else:
+        print("Division: Cannot divide by zero")
+
+
+# --- Program (c): Word and character count of a given string ---
+def prog_c():
+    text = input("Enter a string: ")
+    words = text.split()
+    print("Word count:", len(words))
+    print("Character count (including spaces):", len(text))
+    print("Character count (excluding spaces):", len(text.replace(" ", "")))
+
+
+# --- Program (d): Area of a given shape (rectangle, triangle, circle) ---
+def prog_d():
+    import math
+    shape = input("Enter shape (rectangle / triangle / circle): ").strip().lower()
+    if shape == "rectangle":
+        l = float(input("Enter length: "))
+        w = float(input("Enter width: "))
+        print("Area of Rectangle:", l * w)
+    elif shape == "triangle":
+        b = float(input("Enter base: "))
+        h = float(input("Enter height: "))
+        print("Area of Triangle:", 0.5 * b * h)
+    elif shape == "circle":
+        r = float(input("Enter radius: "))
+        print("Area of Circle:", round(math.pi * r * r, 2))
+    else:
+        print("Invalid shape")
+
+
+if __name__ == "__main__":
+    print("1. Hello Name  2. Arithmetic  3. Word/Char Count  4. Area of Shape")
+    choice = input("Choose program (1-4): ").strip()
+    if choice == "1":
+        prog_a()
+    elif choice == "2":
+        prog_b()
+    elif choice == "3":
+        prog_c()
+    elif choice == "4":
+        prog_d()
+    else:
+        print("Invalid choice")
